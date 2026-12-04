@@ -1,6 +1,6 @@
 {
   "name": "3dbruckner",
-  "description": "3D Bruckner's order flow through the NoticeBox and Invoice Ninja connectors: angebot-erstellen turns a request into a filled draft quote from the slicer's values, angebot-mail drafts the quote's email from Invoice Ninja's template, auftrag-angenommen closes an accepted request and checks the invoice draft, druck-fertig checks a finished print's invoice and drafts its email. Admin links only, nothing sent or approved without an explicit yes.",
+  "description": "3D Bruckner's order flow through the NoticeBox and Invoice Ninja connectors: angebot-erstellen turns a request into a filled draft quote from the slicer's values, angebot-mail drafts the quote's email from Invoice Ninja's template, auftrag-angenommen closes an accepted request and checks the invoice draft, druck-fertig checks a finished print's invoice and drafts its email, mail-beantworten drafts answers to the 3D Bruckner mail in MailFlow with the order's context. Admin links only, nothing sent or approved without an explicit yes.",
   "version": "0.1.0",
   "author": {
     "name": "Marcel Bruckner",
@@ -9,5 +9,11 @@
   "homepage": "https://github.com/Marceltov/claude-marketplace/tree/main/plugins/3dbruckner",
   "repository": "https://github.com/Marceltov/claude-marketplace",
   "license": "MIT",
-  "keywords": ["3d-printing", "invoice-ninja", "noticebox", "quotes", "invoices"]
+  "keywords": [
+    "3d-printing",
+    "invoice-ninja",
+    "noticebox",
+    "quotes",
+    "invoices"
+  ]
 }

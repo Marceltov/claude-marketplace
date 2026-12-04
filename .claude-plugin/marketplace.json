@@ -156,7 +156,7 @@
     },
     {
       "name": "3dbruckner",
-      "description": "3D Bruckner's order flow through the NoticeBox and Invoice Ninja connectors: angebot-erstellen turns a request into a filled draft quote from the slicer's values, angebot-mail drafts the quote's email from Invoice Ninja's template, auftrag-angenommen closes an accepted request and checks the invoice draft, druck-fertig checks a finished print's invoice and drafts its email. Admin links only, nothing sent or approved without an explicit yes.",
+      "description": "3D Bruckner's order flow through the NoticeBox and Invoice Ninja connectors: angebot-erstellen turns a request into a filled draft quote from the slicer's values, angebot-mail drafts the quote's email from Invoice Ninja's template, auftrag-angenommen closes an accepted request and checks the invoice draft, druck-fertig checks a finished print's invoice and drafts its email, mail-beantworten drafts answers to the 3D Bruckner mail in MailFlow with the order's context. Admin links only, nothing sent or approved without an explicit yes.",
       "source": "./plugins/3dbruckner",
       "author": {
         "name": "Marcel Bruckner",
