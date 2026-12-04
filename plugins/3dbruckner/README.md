@@ -3,7 +3,8 @@
 Skills for 3D Bruckner's order flow, used with the claude.ai connectors **NoticeBox** and **Rechnungen 3D Bruckner** (Invoice Ninja). No MCP server of its own.
 
 ```bash
-/plugin install 3dbruckner --marketplace Marceltov/claude-marketplace
+/plugin marketplace add Marceltov/claude-marketplace
+/plugin install 3dbruckner@marceltov
 ```
 
 | Skill | Step |

@@ -5,7 +5,7 @@ description: Turn a 3D Bruckner print request from NoticeBox into a filled draft
 
 # angebot-erstellen: request to draft quote
 
-First read `../../references/rules.md` (next to this plugin's `skills/` folder). Its rules hold for every step here.
+First read `${CLAUDE_PLUGIN_ROOT}/references/rules.md`. Its rules hold for every step here.
 
 ## 1. Find the request
 
@@ -25,22 +25,27 @@ draft a reply to the customer; send nothing.
 ## 3. The values
 
 Ask for what's missing, never guess: total grams (slicer total, flush included), total print time, material (PLA or PETG),
-colour, multicolour yes/no, number of sets. For more than one set, ask whether the values are per set or for the plate.
+colour, multicolour yes/no, number of sets. For more than one set, ask whether the values are per set or for the plate;
+per-set values are multiplied by the number of sets before they go into the lines. Parts in different materials or colours:
+grams per material or colour, each its own material line.
 
 ## 4. Hand over to the bridge
 
-- `decide` the submission `to: "angebot"`, reason e.g. `Angebot wird erstellt: 7 g PLA, 1 h 29 min.`
+- Still in `new`: `decide` the submission `to: "angebot"`, reason e.g. `Angebot wird erstellt: 7 g PLA, 1 h 29 min.`
+  Already in `angebot` (a re-run, new values): don't decide again, the bridge already made its draft; go to finding it.
 - `showCurrentCompany` and check it (rules 1).
-- Find the bridge's draft: `getQuotes` with the client's name or email (`filter`), newest first, the one whose `private_notes`
-  contain the submission's URL. Not there yet: wait about 20 seconds and look again, up to three times. Still missing: tell
+- Find the bridge's draft: the client by the request's email (`getClients` with `email`), then `getQuotes` with its
+  `client_id`, `sort: ["id|desc"]`, and take the one whose `private_notes` contain the submission's URL. Nothing else counts
+  as the request's quote. Not there yet: wait about 20 seconds and look again, up to three times. Still missing: tell
   Marcel the bridge hasn't delivered and stop (rules 6). A quote for that submission that is already sent: stop and ask.
 
 ## 5. Fill the draft
 
-`getProducts` for the current `cost` of each product. `updateQuote` on the draft, keeping everything the bridge wrote and adding:
+`getProducts` for the current `cost` of each product, and set `cost` on **every** line: the API doesn't fill it from
+`product_key`, so a line without it is 0 €. `updateQuote` on the draft, keeping everything the bridge wrote and adding:
 
 - `line_items`, `product_key` exactly the product's:
-  - material: `PLA (pro Kilo)` or `PETG (pro Kilo)`, `quantity` grams / 1000, `notes` e.g. `Material PLA, schwarz (1 Satz Bügel-Clips, zusammen ca. 7 g)`.
+  - material, one line per material or colour: `PLA (pro Kilo)` or `PETG (pro Kilo)`, `quantity` grams / 1000, `notes` e.g. `Material PLA, schwarz (1 Satz Bügel-Clips, zusammen ca. 7 g)`.
   - `Druckzeit (pro Stunde)`, `quantity` hours to two decimals (1 h 29 min = 1.48), `notes` with the time and the settings that matter.
   - multicolour only: a line `Mehrfarb-Aufschlag` with `cost` = 10 % of (material + time line totals), quantity 1.
   - `Auftragspauschale`, quantity 1, once.

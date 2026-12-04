@@ -5,7 +5,7 @@ description: Draft the email for a 3D Bruckner quote from Invoice Ninja's quote 
 
 # angebot-mail: the quote's email, never sent
 
-First read `../../references/rules.md`. Its rules hold for every step here.
+First read `${CLAUDE_PLUGIN_ROOT}/references/rules.md`. Its rules hold for every step here.
 
 1. Find the quote (number, client, or the one just filled) with `getQuotes`; read the order from its `public_notes` and
    `private_notes`.
