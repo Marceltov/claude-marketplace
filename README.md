@@ -2,7 +2,7 @@
 
 A curated marketplace of the Claude Code plugins I actually use every day.
 
-Most entries point at their upstream repository — nothing is forked or vendored. The exceptions are `ccp`, `playwright` and `notefeed`, developed here under `plugins/` and distributed from this repo.
+Most entries point at their upstream repository — nothing is forked or vendored. The exceptions are `ccp`, `playwright`, `notefeed` and `3dbruckner`, developed here under `plugins/` and distributed from this repo.
 
 ## Install
 
@@ -20,6 +20,7 @@ Then install what you want:
 /plugin install frontend-design@marceltov
 /plugin install playwright@marceltov
 /plugin install notefeed@marceltov
+/plugin install 3dbruckner@marceltov
 /plugin install skill-creator@marceltov
 /plugin install superdesign@marceltov
 /plugin install trilium@marceltov
@@ -48,6 +49,7 @@ Every entry that points at another repository is pinned to a commit (`source.sha
 | `frontend-design` | Production-grade frontend interfaces that avoid generic AI aesthetics. | [Anthropic](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) |
 | `playwright` | MCP server for browser automation and end-to-end testing: navigate pages, fill forms, click, take screenshots. Registered as `playwright` (visible window) and `playwright-headless` (no window, does not take focus). | [this repo](plugins/playwright) |
 | `notefeed` | MCP server for [notefeed](https://notefeed.me): markdown notes and RSS. | [this repo](plugins/notefeed) |
+| `3dbruckner` | 3D Bruckner's orders through the NoticeBox and Invoice Ninja connectors: a request becomes a filled draft quote, its email is drafted from the Invoice Ninja template, an accepted order is closed and a finished print's invoice email drafted. Nothing sent without a yes. | [this repo](plugins/3dbruckner) |
 | `skill-creator` | Create new skills, improve existing ones, and measure skill performance with evals. | [Anthropic](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) |
 | `superdesign` | Design or redesign UI and marketing graphics on the Superdesign infinite canvas. | [Superdesign](https://github.com/superdesigndev/superdesign-skill) |
 | `trilium` | Skills for working with your notes in Trilium Notes, plus the MCP connection to a running Trilium Notes MCP server. | [Marceltov/trilium-plugin](https://github.com/Marceltov/trilium-plugin) |

@@ -155,6 +155,26 @@
       ]
     },
     {
+      "name": "3dbruckner",
+      "description": "3D Bruckner's order flow through the NoticeBox and Invoice Ninja connectors: angebot-erstellen turns a request into a filled draft quote from the slicer's values, angebot-mail drafts the quote's email from Invoice Ninja's template, auftrag-angenommen closes an accepted request and checks the invoice draft, druck-fertig checks a finished print's invoice and drafts its email. Admin links only, nothing sent or approved without an explicit yes.",
+      "source": "./plugins/3dbruckner",
+      "author": {
+        "name": "Marcel Bruckner",
+        "url": "https://github.com/marceltov"
+      },
+      "homepage": "https://github.com/Marceltov/claude-marketplace/tree/main/plugins/3dbruckner",
+      "repository": "https://github.com/Marceltov/claude-marketplace",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": [
+        "3d-printing",
+        "invoice-ninja",
+        "noticebox",
+        "quotes",
+        "invoices"
+      ]
+    },
+    {
       "name": "skill-creator",
       "description": "Create new skills, improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, update or optimize an existing skill, run evals to test a skill, or benchmark skill performance with variance analysis.",
       "source": {
