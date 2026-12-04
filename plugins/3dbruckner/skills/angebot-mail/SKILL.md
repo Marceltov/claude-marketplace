@@ -20,5 +20,6 @@ First read `${CLAUDE_PLUGIN_ROOT}/references/rules.md`. Its rules hold for every
 7. Never send: no `actionQuote`/`bulkQuotes` email, no mark-sent. Marcel presses "Send Email" himself.
 
 A follow-up after the quote (print started, delivery time) goes as a reply in the customer's thread: draft it in MailFlow's
-3D Bruckner account with `create_draft` (`reply_to_message_id` of the customer's last email), show it with `preview_only`
+3D Bruckner account with `create_draft` (`reply_to_message_id` of the customer's last email, `alias_id` of the
+`marcel@3dbruckner.de` alias: Marcel answers from that address), show it with `preview_only`
 first, save once Marcel agrees, and give him the link. MailFlow cannot send; Marcel sends it there.

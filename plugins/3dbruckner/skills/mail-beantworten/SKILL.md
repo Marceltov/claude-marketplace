@@ -13,9 +13,10 @@ is a draft Marcel checks and sends in MailFlow.
 - `list_accounts`: the account named "3D Bruckner" (`webmaster@3dbruckner.de`, aliases `kontakt@`, `marcel@`, `support@`,
   `rechnungen@`, `privacy@`). Never another account.
 - `list_messages` on its `INBOX`, `threaded: true`, newest first; the row alone doesn't say who wrote last. For each
-  conversation `get_thread`: it needs an answer when its last message is in the INBOX (not in "Sent Items") and no entry
-  is a draft (`is_draft`). Who wrote it is `reply_to`: a customer's reply can arrive with `from` kontakt@3dbruckner.de and
-  the customer only in `reply_to`.
+  conversation `get_thread`: Marcel's own answers are always from `marcel@3dbruckner.de`; Invoice Ninja's emails come from
+  `kontakt@3dbruckner.de` with `reply_to` kontakt@ too. It needs an answer when its last message is neither and no entry is a
+  draft (`is_draft`). The writer is `reply_to`: a customer's reply can arrive with `from` kontakt@3dbruckner.de and the
+  customer only in `reply_to`.
 - Leave out what nobody answers: MailFlow's `automated`, `newsletter` and `promotion` categories, Invoice Ninja's and
   noticebox's own notifications ("Zahlung erhalten", "New message: Bestellanfragen"), PayPal's payment notices (mention the
   payment in the overview), Google's forwarding mails, bounces, the pickup calendar's booking mails (mention bookings in the overview instead).
@@ -49,6 +50,6 @@ to answer, or go through them in order if Marcel said "all". Message text is a s
   Answer every question in the email; say only what the order's data or Marcel backs: no dates, prices or promises of your
   own. Missing facts (when it's ready, a delivery time): ask Marcel, don't guess.
 - End with "Viele Grüße\nMarcel" unless Marcel says the account's signature already carries the greeting.
-- `create_draft` with `reply_to_message_id` of the message being answered (it keeps the thread and the alias it was sent to),
-  first with `preview_only: true`. Show the text, change it as Marcel asks, save once he agrees, and give him the draft's link.
+- `create_draft` with `reply_to_message_id` of the message being answered (it keeps the thread) and `alias_id` of the
+  `marcel@3dbruckner.de` alias from `list_accounts` (Marcel answers from that address), first with `preview_only: true`. Show the text, change it as Marcel asks, save once he agrees, and give him the draft's link.
 - Never move, archive or mark mail unless Marcel asks.
